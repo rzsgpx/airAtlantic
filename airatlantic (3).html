@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>airAtlantic — Careers &amp; Staff Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#001737;
+    --sky:#afe1ff;
+    --grey:#f1f1f1;
+    --white:#ffffff;
+    --navy-soft:#0a2a52;
+    --muted:#5a6b82;
+    --line:#dde5ef;
+    --ok:#1f8a4c;
+    --warn:#c47f00;
+    --bad:#c0392b;
+    --radius:999px;
+    --shadow:0 10px 30px rgba(0,23,55,.08);
+    --shadow-lg:0 18px 50px rgba(0,23,55,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Questrial',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--grey);
+    color:var(--navy);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:60;
+    padding:14px 0;
+    background:linear-gradient(180deg, rgba(241,241,241,.92), rgba(241,241,241,.72));
+    backdrop-filter:blur(10px);
+  }
+  .navpill{
+    display:flex;align-items:center;gap:14px;
+    background:var(--navy);
+    border-radius:var(--radius);
+    padding:10px 14px 10px 18px;
+    box-shadow:var(--shadow-lg);
+  }
+  .logo-slot{
+    width:48px;height:48px;flex:0 0 48px;
+    border-radius:50%;
+    background:var(--white);
+    display:grid;place-items:center;
+    overflow:hidden;
+    border:2px solid var(--sky);
+  }
+  .logo-slot img{width:100%;height:100%;object-fit:cover;}
+  .logo-slot .placeholder{font-size:11px;color:var(--navy);opacity:.6;}
+  .navlinks{
+    display:flex;align-items:center;gap:6px;margin-left:auto;
+    flex-wrap:wrap;
+  }
+  .navlinks a{
+    color:#cfe6ff;
+    padding:9px 18px;
+    border-radius:var(--radius);
+    font-size:15px;
+    transition:.18s;
+    white-space:nowrap;
+  }
+  .navlinks a:hover{background:rgba(175,225,255,.14);color:#fff;}
+  .navlinks a.active{background:var(--sky);color:var(--navy);font-weight:400;}
+  .navlinks .admin-only{display:none;}
+  body.is-mgmt .navlinks .admin-only{display:inline-block;}
+  .nav-user{
+    display:flex;align-items:center;gap:10px;margin-left:8px;
+  }
+  .nav-user .who{color:#cfe6ff;font-size:13px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .btn-mini{
+    background:var(--sky);color:var(--navy);border:none;
+    padding:8px 16px;border-radius:var(--radius);cursor:pointer;font-family:inherit;font-size:14px;
+  }
+  .btn-mini.ghost{background:transparent;color:#cfe6ff;border:1px solid rgba(175,225,255,.4);}
+  .btn-mini:hover{filter:brightness(1.05);}
+
+  /* ---------- GENERIC ---------- */
+  main{padding:26px 0 80px;min-height:70vh;}
+  .card{
+    background:var(--white);border-radius:26px;padding:26px;box-shadow:var(--shadow);
+  }
+  .card + .card{margin-top:18px;}
+  h1,h2,h3,h4{margin:0 0 10px;font-weight:400;letter-spacing:.2px;}
+  h1{font-size:40px;line-height:1.12;}
+  h2{font-size:26px;}
+  h3{font-size:19px;}
+  p{margin:0 0 12px;color:#33465f;}
+  .muted{color:var(--muted);}
+  .small{font-size:13px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .row.between{justify-content:space-between;}
+  .grid{display:grid;gap:18px;}
+  .grid.cols2{grid-template-columns:repeat(2,1fr);}
+  .grid.cols3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:900px){.grid.cols3,.grid.cols4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:640px){.grid.cols2,.grid.cols3,.grid.cols4{grid-template-columns:1fr;}}
+  .spacer{height:14px;}
+  .divider{height:1px;background:var(--line);margin:18px 0;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--navy);color:#fff;border:none;cursor:pointer;
+    padding:12px 26px;border-radius:var(--radius);font-family:inherit;font-size:15px;
+    transition:.18s;
+  }
+  .btn:hover{filter:brightness(1.12);transform:translateY(-1px);}
+  .btn.sky{background:var(--sky);color:var(--navy);}
+  .btn.outline{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);}
+  .btn.sm{padding:8px 16px;font-size:13.5px;}
+  .btn.danger{background:var(--bad);}
+  .btn.ok{background:var(--ok);}
+  .btn.warn{background:var(--warn);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+
+  /* ---------- INPUTS ---------- */
+  label.fl{display:block;font-size:13px;color:var(--muted);margin:0 0 6px 6px;}
+  input,select,textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--navy);
+    background:var(--grey);border:1.5px solid transparent;border-radius:var(--radius);
+    padding:12px 18px;outline:none;transition:.15s;
+  }
+  textarea{border-radius:22px;resize:vertical;min-height:96px;}
+  input:focus,select:focus,textarea:focus{border-color:var(--sky);background:#fff;}
+  input[type=file]{
+    background:#fff;border:1.5px dashed var(--line);border-radius:22px;padding:10px 14px;cursor:pointer;font-size:13px;
+  }
+  .field{margin-bottom:14px;}
+  .fields2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+  @media(max-width:640px){.fields2{grid-template-columns:1fr;}}
+
+  /* ---------- BADGES / TAGS ---------- */
+  .badge{
+    display:inline-block;padding:5px 14px;border-radius:var(--radius);font-size:12.5px;
+    background:var(--grey);color:var(--navy);border:1px solid var(--line);
+  }
+  .badge.sky{background:var(--sky);border-color:var(--sky);}
+  .badge.navy{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .badge.ok{background:#e3f6ea;border-color:#bfe8cd;color:var(--ok);}
+  .badge.warn{background:#fdf2df;border-color:#f3dda9;color:var(--warn);}
+  .badge.bad{background:#fbe6e3;border-color:#f2c4bd;color:var(--bad);}
+  .tag{padding:5px 13px;border-radius:var(--radius);background:var(--grey);border:1px solid var(--line);font-size:13px;}
+
+  /* ---------- TABS ---------- */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .tabs button{
+    background:var(--white);color:var(--navy);border:1.5px solid var(--line);
+    padding:10px 20px;border-radius:var(--radius);cursor:pointer;font-family:inherit;font-size:14px;transition:.15s;
+  }
+  .tabs button:hover{border-color:var(--sky);}
+  .tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--navy);color:#fff;border-radius:34px;padding:56px 44px;position:relative;overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(175,225,255,.35),transparent 70%);
+  }
+  .hero h1{color:#fff;max-width:760px;}
+  .hero p{color:#cfe6ff;max-width:640px;font-size:18px;}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+  .imgcard{
+    background:var(--white);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .imgcard .ph{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--grey);}
+  .imgcard .body{padding:16px 18px;}
+  .imgcard .cap{font-size:14px;color:#33465f;}
+  .imgcard .alt{font-size:12px;color:var(--muted);}
+
+  /* ---------- TABLES ---------- */
+  table{width:100%;border-collapse:separate;border-spacing:0 8px;}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:0 14px 4px;}
+  td{background:var(--grey);padding:14px;font-size:14px;vertical-align:middle;}
+  tbody tr td:first-child{border-radius:16px 0 0 16px;}
+  tbody tr td:last-child{border-radius:0 16px 16px 0;}
+  .tbl-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+  /* ---------- MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,23,55,.5);display:grid;place-items:center;padding:20px;z-index:200;
+    backdrop-filter:blur(3px);
+  }
+  .modal{
+    background:var(--white);border-radius:28px;max-width:640px;width:100%;max-height:88vh;overflow:auto;
+    box-shadow:var(--shadow-lg);padding:28px;
+  }
+  .modal.wide{max-width:900px;}
+  .modal .close{float:right;cursor:pointer;border:none;background:var(--grey);border-radius:50%;width:34px;height:34px;font-size:16px;color:var(--navy);}
+
+  /* ---------- TOAST ---------- */
+  #toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center;}
+  .toast{
+    background:var(--navy);color:#fff;padding:12px 24px;border-radius:var(--radius);font-size:14px;box-shadow:var(--shadow-lg);
+    animation:pop .25s ease;
+  }
+  .toast.ok{background:var(--ok);}
+  .toast.bad{background:var(--bad);}
+  @keyframes pop{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .auth-card{max-width:440px;margin:30px auto;}
+  .empty{text-align:center;padding:34px;color:var(--muted);background:var(--grey);border-radius:22px;}
+  .stat{background:var(--grey);border-radius:22px;padding:20px;text-align:center;}
+  .stat .n{font-size:34px;line-height:1;}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px;}
+  .pill-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .notice{background:var(--grey);border-left:4px solid var(--sky);border-radius:14px;padding:14px 18px;margin-bottom:12px;}
+  .notice h4{margin-bottom:4px;}
+  .scratch{font-size:12px;color:var(--muted);margin-top:6px;}
+  .jobrow{background:var(--white);border-radius:24px;padding:20px;box-shadow:var(--shadow);transition:.15s;cursor:pointer;}
+  .jobrow:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+  .pillbar{display:flex;gap:10px;flex-wrap:wrap;}
+  .pillbar .btn{padding:9px 18px;font-size:13.5px;}
+  .upload-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:var(--grey);border:1px solid var(--line);}
+  .logo-thumb{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--grey);border:2px solid var(--sky);}
+  .hidden{display:none !important;}
+  .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  code.k{background:var(--grey);padding:2px 8px;border-radius:8px;font-size:12.5px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="navpill">
+      <a href="#/home" class="logo-slot" id="navLogo" title="airAtlantic"><span class="placeholder">LOGO</span></a>
+      <nav class="navlinks" id="navLinks"></nav>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap" id="view"></div></main>
+
+<div id="modalRoot"></div>
+<div id="toast"></div>
+
+<script>
+/* =========================================================================
+   airAtlantic — single-file web app
+   Storage: localStorage (key below). Auth: seeded Management (admin) account.
+   ========================================================================= */
+
+const DB_KEY = 'airatlantic_db_v1';
+const SESSION_KEY = 'airatlantic_session_v1';
+
+const uid = (p='id') => p + '_' + Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4);
+const now = () => new Date().toISOString();
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = d => { if(!d) return '—'; const x=new Date(d); return isNaN(x)?'—':x.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); };
+const fmtDT = d => { if(!d) return '—'; const x=new Date(d); return isNaN(x)?'—':x.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); };
+
+/* ---------------- default data ---------------- */
+const DEFAULT_ROLES = ["Ground Crew","Customer Service","Cabin Crew","First Officer","Tarmac Manager","Service Manager","Cabin Manager","Pilot","Flight Manager"];
+
+const IMG = (prompt,size) => "https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt="+encodeURIComponent(prompt)+"&image_size="+size;
+
+function seed(){
+  return {
+    cms:{
+      logo: IMG("minimalist airline emblem logo, airplane icon, deep navy blue on white, flat vector, centered, clean","square"),
+      headline: "Fly Higher with airAtlantic",
+      subheadline: "The premier virtual airline experience on Roblox. Explore rewarding careers, manage your roster, and take to the skies with a team that puts people first.",
+      about: "Welcome aboard airAtlantic. We are a community-run Roblox airline built around professionalism, teamwork and genuine fun. Whether you are greeting passengers at the gate or commanding a long-haul service, you will find a place here. Browse our open roles, apply in minutes, and our management team will be in touch.",
+      images:[
+        { url: IMG("commercial airplane wing above clouds at sunrise, deep navy sky, professional aviation photography","landscape_16_9"), alt:"airAtlantic aircraft cruising above the clouds", caption:"Modern fleet, world-class standards" },
+        { url: IMG("friendly cabin crew team in neat uniform welcoming passengers in a bright modern aircraft cabin","landscape_16_9"), alt:"Cabin crew welcoming passengers", caption:"People-first service training" },
+        { url: IMG("busy airport terminal at dusk with aircraft and ground crew, professional aviation photography","landscape_16_9"), alt:"Tarmac operations at dusk", caption:"Seamless ground operations" }
+      ]
+    },
+    roles: DEFAULT_ROLES.slice(),
+    users:[
+      { id:'u_admin', name:'Management', email:'rzsgpx@gmail.com', password:'Lunacat0208', role:'Management', isManagement:true, certified:true, weeklyFlights:0, totalFlights:0, joined:now() }
+    ],
+    jobs:[
+      { id: uid('job'), title:'Cabin Crew', dept:'In-Flight', type:'Part-time', location:'Roblox — Global', salary:'2,500 R$ / month',
+        desc:'Deliver our award-winning onboard service, keep the cabin safe and comfortable, and represent airAtlantic with a smile.',
+        reqs:'Age 13+\nActive in the Roblox community\nStrong communication skills\nWilling to complete our 2-week service training', active:true, openings:6, created:now() },
+      { id: uid('job'), title:'First Officer', dept:'Flight Deck', type:'Full-time', location:'Roblox — Global', salary:'4,200 R$ / month',
+        desc:'Take the right seat and support the Captain in the safe operation of our aircraft on domestic and international routes.',
+        reqs:'Age 15+\n500 simulated flight hours preferred\nPass airAtlantic type-rating check\nTeam player with excellent radio discipline', active:true, openings:3, created:now() }
+    ],
+    applications:[],
+    flights:[],
+    notices:[
+      { id: uid('n'), title:'Welcome to the airAtlantic Staff Portal', body:'All new crew: please review the updated uniform guidelines before your first shift. Roster sign-ups for next week open every Friday at 18:00 UTC.', author:'Management', created:now(), updated:now() }
+    ],
+    disciplinaries:[]
+  };
+}
+
+/* ---------------- persistence ---------------- */
+let DB = null;
+function load(){
+  try{
+    const raw = localStorage.getItem(DB_KEY);
+    DB = raw ? JSON.parse(raw) : seed();
+    if(!raw) save();
+  }catch(e){ DB = seed(); }
+  if(!DB.cms) DB.cms = seed().cms;
+  if(!Array.isArray(DB.roles)) DB.roles = DEFAULT_ROLES.slice();
+  if(!Array.isArray(DB.users)) DB.users = [];
+  if(!Array.isArray(DB.jobs)) DB.jobs = [];
+  if(!Array.isArray(DB.applications)) DB.applications = [];
+  if(!Array.isArray(DB.flights)) DB.flights = [];
+  if(!Array.isArray(DB.notices)) DB.notices = [];
+  if(!Array.isArray(DB.disciplinaries)) DB.disciplinaries = [];
+  // ensure admin always exists
+  if(!DB.users.some(u=>u.email.toLowerCase()==='rzsgpx@gmail.com')){
+    DB.users.unshift({ id:'u_admin', name:'Management', email:'rzsgpx@gmail.com', password:'Lunacat0208', role:'Management', isManagement:true, certified:true, weeklyFlights:0, totalFlights:0, joined:now() });
+  }
+}
+function save(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }catch(e){ toast('Storage full — try smaller images','bad'); } }
+
+/* ---------------- session ---------------- */
+function session(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)) || null; }catch(e){ return null; } }
+function currentUser(){ const s=session(); if(!s) return null; return DB.users.find(u=>u.id===s.uid) || null; }
+function setSession(uidv){ localStorage.setItem(SESSION_KEY, JSON.stringify({uid:uidv,t:Date.now()})); }
+function clearSession(){ localStorage.removeItem(SESSION_KEY); }
+function isMgmt(){ const u=currentUser(); return !!(u && u.isManagement); }
+
+/* ---------------- ui helpers ---------------- */
+function toast(msg, kind=''){
+  const t=document.createElement('div'); t.className='toast '+kind; t.textContent=msg;
+  document.getElementById('toast').appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='.3s'; setTimeout(()=>t.remove(),300); }, 2600);
+}
+function openModal(html, wide){
+  const root=document.getElementById('modalRoot');
+  root.innerHTML = `<div class="overlay"><div class="modal ${wide?'wide':''}">${html}</div></div>`;
+  root.querySelector('.overlay').addEventListener('mousedown', e=>{ if(e.target.classList.contains('overlay')) closeModal(); });
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+function readImageFile(file, cb, maxW=1400){
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('Please choose an image file','bad'); return; }
+  const reader=new FileReader();
+  reader.onload = e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const scale=Math.min(1, maxW/img.width);
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      cb(c.toDataURL('image/jpeg',0.82));
+    };
+    img.onerror=()=>cb(e.target.result);
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* =========================================================================
+   NAV
+   ========================================================================= */
+const ROUTES = [
+  {hash:'#/home',  label:'Home',          show:()=>true},
+  {hash:'#/apply', label:'Apply',         show:()=>true},
+  {hash:'#/staff', label:'Staff Portal',  show:()=>true},
+  {hash:'#/mgmt',  label:'Management',    show:()=>isMgmt(), admin:true}
+];
+function renderNav(){
+  const logo=document.getElementById('navLogo');
+  logo.innerHTML = DB.cms.logo ? `<img src="${esc(DB.cms.logo)}" alt="airAtlantic logo">` : '<span class="placeholder">LOGO</span>';
+  const route = (location.hash||'#/home');
+  const u=currentUser();
+  const links = ROUTES.filter(r=>r.show()).map(r=>{
+    const active = route.startsWith(r.hash) ? 'active':'';
+    return `<a href="${r.hash}" class="${active} ${r.admin?'admin-only':''}">${r.label}</a>`;
+  }).join('');
+  const userBit = u
+    ? `<div class="nav-user"><span class="who">${esc(u.name||u.email)}</span><button class="btn-mini ghost" onclick="doLogout()">Log out</button></div>`
+    : `<div class="nav-user"><a class="btn-mini" href="#/staff">Staff Login</a></div>`;
+  document.getElementById('navLinks').innerHTML = links + userBit;
+  document.body.classList.toggle('is-mgmt', isMgmt());
+}
+window.doLogout = function(){ clearSession(); toast('Logged out'); location.hash='#/home'; render(); };
+
+/* =========================================================================
+   ROUTER
+   ========================================================================= */
+function render(){
+  renderNav();
+  const route = location.hash || '#/home';
+  const v = document.getElementById('view');
+  window.scrollTo(0,0);
+  if(route.startsWith('#/apply'))          v.innerHTML = viewApply(route);
+  else if(route.startsWith('#/staff'))     v.innerHTML = viewStaff();
+  else if(route.startsWith('#/mgmt')){
+    if(!isMgmt()){ v.innerHTML = denied('Management'); }
+    else v.innerHTML = viewMgmt();
+  }
+  else v.innerHTML = viewHome();
+  // wire up any dynamic bits
+  if(route.startsWith('#/mgmt') && isMgmt()) initMgmt();
+}
+window.addEventListener('hashchange', render);
+
+/* =========================================================================
+   HOME
+   ========================================================================= */
+function viewHome(){
+  const c=DB.cms;
+  const u=currentUser();
+  const imgs = (c.images||[]).map(s=>`
+    <div class="imgcard">
+      <img class="ph" src="${esc(s.url||'')}" alt="${esc(s.alt||'')}">
+      <div class="body">
+        <div class="cap">${esc(s.caption||'')}</div>
+        <div class="alt">${esc(s.alt||'')}</div>
+      </div>
+    </div>`).join('');
+  const jobsOpen = DB.jobs.filter(j=>j.active!==false).length;
+  return `
+    <section class="hero">
+      <span class="badge sky">Roblox Virtual Airline</span>
+      <h1>${esc(c.headline||'')}</h1>
+      <p>${esc(c.subheadline||'')}</p>
+      <div class="actions">
+        <a class="btn sky" href="#/apply">Apply Now</a>
+        <a class="btn outline" style="border-color:#afe1ff;color:#afe1ff" href="#/staff">${u?'Go to Staff Portal':'Staff Portal Login'}</a>
+      </div>
+      <div class="spacer"></div>
+      <div class="pill-line">
+        <span class="badge sky">${jobsOpen} open role${jobsOpen===1?'':'s'}</span>
+        <span class="badge navytag" style="background:rgba(255,255,255,.12);border-color:transparent;color:#cfe6ff">${DB.roles.length} career tracks</span>
+      </div>
+    </section>
+
+    <div class="spacer"></div>
+    <div class="grid cols3">${imgs || '<div class="empty">No featured images yet.</div>'}</div>
+
+    <div class="spacer"></div>
+    <div class="card">
+      <div class="section-head"><h2>About airAtlantic</h2><span class="badge">Welcome aboard</span></div>
+      <p style="white-space:pre-wrap">${esc(c.about||'')}</p>
+      <div class="divider"></div>
+      <div class="row">
+        <a class="btn" href="#/apply">Browse Careers</a>
+        <a class="btn ghost" href="#/staff">Staff Portal</a>
+      </div>
+    </div>`;
+}
+
+/* =========================================================================
+   APPLY / CAREERS
+   ========================================================================= */
+function viewApply(route){
+  const m = route.match(/#\/apply\/([^\/]+)/);
+  if(m) return viewJobDetail(m[1]);
+  const jobs = DB.jobs.filter(j=>j.active!==false);
+  const list = jobs.length ? jobs.map(j=>`
+    <div class="jobrow" onclick="location.hash='#/apply/${j.id}'">
+      <div class="row between">
+        <div>
+          <h3>${esc(j.title)}</h3>
+          <div class="pill-line">
+            <span class="badge sky">${esc(j.dept||'General')}</span>
+            <span class="badge">${esc(j.type||'—')}</span>
+            <span class="badge">${esc(j.location||'—')}</span>
+          </div>
+        </div>
+        <span class="badge navy">${j.openings||0} opening${(j.openings||0)===1?'':'s'}</span>
+      </div>
+      <div class="spacer"></div>
+      <p class="muted small" style="margin:0">${esc((j.desc||'').slice(0,150))}${(j.desc||'').length>150?'…':''}</p>
+    </div>`).join('') : '<div class="empty">There are no open roles right now. Please check back soon.</div>';
+
+  return `
+    <div class="card">
+      <span class="badge sky">Careers</span>
+      <h1 style="margin-top:12px">Join the airAtlantic crew</h1>
+      <p>We are always looking for passionate people. Pick a role below to read the full description, requirements, and apply.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="grid" style="gap:14px">${list}</div>`;
+}
+
+function viewJobDetail(jobId){
+  const j = DB.jobs.find(x=>x.id===jobId);
+  if(!j) return `<div class="card">${denied('Job')}<a class="btn ghost" href="#/apply">Back to careers</a></div>`;
+  const applied = DB.applications.some(a=>a.jobId===j.id && a.email.toLowerCase()===((currentUser()||{}).email||'').toLowerCase());
+  return `
+    <a class="btn ghost sm" href="#/apply">← All roles</a>
+    <div class="spacer"></div>
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h1 style="font-size:34px">${esc(j.title)}</h1>
+          <div class="pill-line">
+            <span class="badge sky">${esc(j.dept||'General')}</span>
+            <span class="badge">${esc(j.type||'—')}</span>
+            <span class="badge">${esc(j.location||'—')}</span>
+            ${j.salary?`<span class="badge navy">${esc(j.salary)}</span>`:''}
+          </div>
+        </div>
+        <span class="badge navy">${j.openings||0} opening${(j.openings||0)===1?'':'s'}</span>
+      </div>
+      <div class="divider"></div>
+      <h3>About the role</h3>
+      <p style="white-space:pre-wrap">${esc(j.desc||'')}</p>
+      <div class="divider"></div>
+      <h3>Requirements</h3>
+      <p style="white-space:pre-wrap">${esc(j.reqs||'')}</p>
+      <div class="divider"></div>
+      <div class="row">
+        <button class="btn ${applied?'ghost':''}" onclick="openApplyForm('${j.id}')" ${applied?'disabled':''}>${applied?'Application already submitted':'Apply for this role'}</button>
+        <a class="btn ghost" href="#/apply">Back</a>
+      </div>
+    </div>`;
+}
+
+window.openApplyForm = function(jobId){
+  const j=DB.jobs.find(x=>x.id===jobId); if(!j) return;
+  const u=currentUser()||{};
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <span class="badge sky">Application</span>
+    <h2 style="margin-top:12px">Apply — ${esc(j.title)}</h2>
+    <p class="muted small">Your application is sent directly to the airAtlantic Management team.</p>
+    <div class="fields2">
+      <div class="field"><label class="fl">Full name</label><input id="ap_name" value="${esc(u.name||'')}"></div>
+      <div class="field"><label class="fl">Email</label><input id="ap_email" value="${esc(u.email||'')}"></div>
+      <div class="field"><label class="fl">Roblox username</label><input id="ap_roblox" placeholder="e.g. SkyCaptain99"></div>
+      <div class="field"><label class="fl">Discord tag</label><input id="ap_discord" placeholder="name#0000"></div>
+    </div>
+    <div class="field"><label class="fl">Relevant experience</label><textarea id="ap_exp" placeholder="Tell us about any relevant background..."></textarea></div>
+    <div class="field"><label class="fl">Why airAtlantic?</label><textarea id="ap_msg" placeholder="A short message to the hiring team..."></textarea></div>
+    <div class="row"><button class="btn" onclick="submitApplication('${j.id}')">Submit application</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+  `, true);
+};
+
+window.submitApplication = function(jobId){
+  const name=val('ap_name'), email=val('ap_email');
+  if(!name || !email || !email.includes('@')){ toast('Name and a valid email are required','bad'); return; }
+  DB.applications.unshift({
+    id:uid('app'), jobId, jobTitle:(DB.jobs.find(j=>j.id===jobId)||{}).title||'—',
+    name, email, roblox:val('ap_roblox'), discord:val('ap_discord'),
+    experience:val('ap_exp'), message:val('ap_msg'),
+    status:'New', rating:0, score:0, created:now()
+  });
+  // auto-create a pending staff account so management can certify them
+  if(!DB.users.some(u=>u.email.toLowerCase()===email.toLowerCase())){
+    DB.users.push({ id:uid('u'), name, email, password:'', role:'Unassigned', certified:false, isManagement:false, weeklyFlights:0, totalFlights:0, joined:now() });
+  }
+  save(); closeModal(); toast('Application submitted — thank you!','ok');
+};
+function val(id){ const e=document.getElementById(id); return e?e.value.trim():''; }
+
+/* =========================================================================
+   STAFF PORTAL
+   ========================================================================= */
+function viewStaff(){
+  const u=currentUser();
+  if(!u) return staffLogin();
+  if(!u.certified) return notCertified(u);
+  const tab = (staffTab||'notices');
+  const tabs=[['notices','Notices'],['roster','My Stats & Roster'],['flights','Flights'],['disc','Disciplinaries']];
+  const body = tab==='roster'?staffRoster(u): tab==='flights'?staffFlights(u): tab==='disc'?staffDisc(u): staffNotices(u);
+  return `
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <span class="badge sky">Staff Portal</span>
+          <h1 style="margin-top:12px;font-size:32px">Welcome, ${esc(u.name||u.email)}</h1>
+          <div class="pill-line"><span class="badge navy">${esc(u.role||'Staff')}</span><span class="badge">Member since ${fmtDate(u.joined)}</span></div>
+        </div>
+        <button class="btn ghost sm" onclick="doLogout()">Log out</button>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'active':''}" onclick="setStaffTab('${k}')">${l}${k==='notices'&&DB.notices.length?` (${DB.notices.length})`:''}</button>`).join('')}</div>
+    ${body}`;
+}
+let staffTab='notices';
+window.setStaffTab = k=>{ staffTab=k; render(); };
+
+function staffLogin(){
+  return `
+    <div class="card auth-card">
+      <span class="badge sky">Staff Portal</span>
+      <h2 style="margin-top:12px">Crew sign in</h2>
+      <p class="muted small">Access is restricted to emails certified by airAtlantic Management.</p>
+      <div class="field"><label class="fl">Email</label><input id="lg_email" placeholder="you@example.com"></div>
+      <div class="field"><label class="fl">Password</label><input id="lg_pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="row"><button class="btn" onclick="doLogin()">Sign in</button><button class="btn ghost" onclick="openRegister()">Request access</button></div>
+      <div class="divider"></div>
+      <p class="small muted" style="margin:0">New here? Click <b>Request access</b> to register your email. A manager must certify it before you can sign in.</p>
+    </div>`;
+}
+window.doLogin = function(){
+  const email=val('lg_email').toLowerCase(), pass=val('lg_pass');
+  const u=DB.users.find(x=>x.email.toLowerCase()===email);
+  if(!u){ toast('No account found for that email','bad'); return; }
+  if(u.password){
+    if(u.password!==pass){ toast('Incorrect password','bad'); return; }
+  } else {
+    // account created without a password (e.g. from an application) — set it now
+    if(pass.length<4){ toast('Please set a password of at least 4 characters','bad'); return; }
+    u.password=pass; save();
+  }
+  if(!u.certified){ toast('Account pending Management certification','bad'); render(); return; }
+  setSession(u.id); toast('Welcome back, '+(u.name||u.email),'ok'); location.hash='#/staff'; render();
+};
+window.openRegister = function(){
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <span class="badge sky">Request access</span>
+    <h2 style="margin-top:12px">Create your staff account</h2>
+    <p class="muted small">A Management member will certify your email before you can sign in.</p>
+    <div class="field"><label class="fl">Full name</label><input id="rg_name"></div>
+    <div class="field"><label class="fl">Email</label><input id="rg_email" placeholder="you@example.com"></div>
+    <div class="field"><label class="fl">Password</label><input id="rg_pass" type="password"></div>
+    <div class="row"><button class="btn" onclick="doRegister()">Request access</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+  `);
+};
+window.doRegister = function(){
+  const name=val('rg_name'), email=val('rg_email').toLowerCase(), pass=val('rg_pass');
+  if(!name||!email.includes('@')||pass.length<4){ toast('Enter a name, valid email and 4+ char password','bad'); return; }
+  if(DB.users.some(u=>u.email.toLowerCase()===email)){ toast('That email is already registered','bad'); return; }
+  DB.users.push({ id:uid('u'), name, email, password:pass, role:'Unassigned', certified:false, isManagement:false, weeklyFlights:0, totalFlights:0, joined:now() });
+  save(); closeModal(); toast('Request sent — awaiting certification','ok');
+};
+
+function notCertified(u){
+  return `<div class="card auth-card" style="text-align:center">
+    <span class="badge warn">Pending certification</span>
+    <h2 style="margin-top:12px">You're almost aboard</h2>
+    <p class="muted">Your account <b>${esc(u.email)}</b> has not yet been certified by Management. Once approved you will be able to sign in to the Staff Portal.</p>
+    <button class="btn ghost" onclick="doLogout()">Use another account</button>
+  </div>`;
+}
+
+function staffNotices(u){
+  const n=DB.notices.slice().sort((a,b)=>new Date(b.created)-new Date(a.created));
+  return `<div class="card">
+    <h2>Notices</h2>
+    <p class="muted small">Announcements from airAtlantic Management.</p>
+    <div class="divider"></div>
+    ${n.length? n.map(x=>`<div class="notice"><h4>${esc(x.title)}</h4><p style="white-space:pre-wrap;margin:0">${esc(x.body)}</p><div class="scratch">Posted ${fmtDT(x.created)} • ${esc(x.author||'Management')}</div></div>`).join('') : '<div class="empty">No notices right now.</div>'}
+  </div>`;
+}
+
+function staffRoster(u){
+  const mine = DB.flights.filter(f=> f.signups && f.signups.some(s=>s.userId===u.id));
+  const rows = mine.map(f=>{
+    const s=f.signups.find(x=>x.userId===u.id);
+    return `<tr>
+      <td><b>${esc(f.number)}</b><div class="small muted">${esc(f.origin)} → ${esc(f.dest)}</div></td>
+      <td>${fmtDate(f.date)}<div class="small muted">${esc(f.time||'')}</div></td>
+      <td><span class="badge sky">${esc(s.role)}</span></td>
+      <td>${assignBadge(s.assigned)}</td>
+      <td>${statusBadge(f.status)}</td>
+    </tr>`;
+  }).join('');
+  const weekly = u.weeklyFlights||0, total=u.totalFlights||0;
+  return `<div class="card">
+    <h2>My Stats &amp; Roster</h2>
+    <div class="spacer"></div>
+    <div class="grid cols3">
+      <div class="stat"><div class="n">${weekly}</div><div class="l">Flights this week (attended)</div></div>
+      <div class="stat"><div class="n">${total}</div><div class="l">Total flights attended</div></div>
+      <div class="stat"><div class="n">${mine.length}</div><div class="l">Rostered / signed up</div></div>
+    </div>
+    <div class="divider"></div>
+    <h3>My roster</h3>
+    ${mine.length? `<table><thead><tr><th>Flight</th><th>Date</th><th>Role</th><th>Assignment</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>` : '<div class="empty">You have not signed up for any flights yet. Head to the Flights tab.</div>'}
+  </div>`;
+}
+
+function staffFlights(u){
+  const list = DB.flights.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if(!list.length) return `<div class="card"><h2>Flights</h2><div class="spacer"></div><div class="empty">No flights have been published yet.</div></div>`;
+  return `<div class="card">
+    <h2>Upcoming Flights</h2>
+    <p class="muted small">Click a flight to view required roles and roster yourself onto a role.</p>
+    <div class="divider"></div>
+    <div class="grid" style="gap:14px">
+      ${list.map(f=>{
+        const signed = f.signups.filter(s=>s.userId===u.id);
+        return `<div class="jobrow" onclick="openFlight('${f.id}')">
+          <div class="row between">
+            <div>
+              <h3>${esc(f.number)} · ${esc(f.origin)} → ${esc(f.dest)}</h3>
+              <div class="pill-line">
+                <span class="badge">${fmtDate(f.date)}</span><span class="badge">${esc(f.time||'')}</span>
+                <span class="badge">${esc(f.aircraft||'Aircraft TBC')}</span>
+                ${statusBadge(f.status)}
+                ${signed.length?`<span class="badge ok">You signed up: ${signed.map(s=>esc(s.role)).join(', ')}</span>`:''}
+              </div>
+            </div>
+            <span class="badge navy">${(f.roles||[]).length} roles</span>
+          </div>
+        </div>`;}).join('')}
+    </div>
+  </div>`;
+}
+
+window.openFlight = function(id){
+  const f=DB.flights.find(x=>x.id===id); if(!f) return;
+  const u=currentUser();
+  const canSign = f.status!=='Completed' && f.status!=='Cancelled' && u && u.certified;
+  const roleRows=(f.roles||[]).map(r=>{
+    const taken=(f.signups||[]).filter(s=>s.role===r.name).length;
+    const mine=u && (f.signups||[]).some(s=>s.role===r.name && s.userId===u.id);
+    return `<tr>
+      <td><b>${esc(r.name)}</b></td>
+      <td>${taken}/${r.slots} filled</td>
+      <td>${mine?'<span class="badge ok">Signed up</span>': (canSign?`<button class="btn sm sky" onclick="signUpFlight('${f.id}','${esc(r.name)}')">Roster me</button>`:'<span class="badge">—</span>')}</td>
+    </tr>`;
+  }).join('');
+  const signups = (f.signups||[]).map(s=>`<span class="tag">${esc(s.name||'Staff')} — ${esc(s.role)}${s.assigned?` (${esc(s.assigned)})`:''}</span>`).join(' ') || '<span class="muted small">No sign-ups yet.</span>';
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="pill-line">${statusBadge(f.status)}<span class="badge">${fmtDate(f.date)} ${esc(f.time||'')}</span><span class="badge">${esc(f.aircraft||'Aircraft TBC')}</span></div>
+    <h2 style="margin-top:12px">${esc(f.number)} · ${esc(f.origin)} → ${esc(f.dest)}</h2>
+    ${f.notes?`<p class="muted">${esc(f.notes)}</p>`:''}
+    <h3>Required roles</h3>
+    <table><thead><tr><th>Role</th><th>Filled</th><th>Join</th></tr></thead><tbody>${roleRows||'<tr><td colspan="3">No roles defined.</td></tr>'}</tbody></table>
+    <div class="divider"></div>
+    <h3>Signed-up crew</h3>
+    <div class="pill-line">${signups}</div>
+  `, true);
+};
+
+window.signUpFlight = function(flightId, role){
+  const f=DB.flights.find(x=>x.id===flightId); const u=currentUser();
+  if(!f||!u) return;
+  if((f.signups||[]).some(s=>s.userId===u.id && s.role===role)){ toast('You are already signed up for that role','bad'); return; }
+  const r=(f.roles||[]).find(x=>x.name===role);
+  if(r && f.signups.filter(s=>s.role===role).length>=r.slots){ toast('That role is full','bad'); return; }
+  f.signups.push({ id:uid('sg'), userId:u.id, name:u.name||u.email, role, assigned:null, at:now() });
+  save(); toast('Rostered for '+role,'ok'); openFlight(flightId); renderNav();
+};
+
+function staffDisc(u){
+  const mine=DB.disciplinaries.filter(d=>d.userId===u.id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  return `<div class="card">
+    <h2>Disciplinaries</h2>
+    <p class="muted small">A personal record of any write-ups issued to you.</p>
+    <div class="divider"></div>
+    ${mine.length? mine.map(d=>`
+      <div class="notice" style="border-left-color:#c0392b">
+        <div class="row between"><h4>${esc(d.reason)}</h4><span class="badge bad">${fmtDate(d.date)}</span></div>
+        ${d.notes?`<p style="margin:0;white-space:pre-wrap">${esc(d.notes)}</p>`:''}
+        <div class="scratch">Issued by ${esc(d.issuedBy||'Management')}</div>
+      </div>`).join('') : '<div class="empty">Clean record — no disciplinaries. ✈</div>'}
+  </div>`;
+}
+
+/* =========================================================================
+   MANAGEMENT PANEL
+   ========================================================================= */
+let mgmtTab='cms';
+window.setMgmtTab = k=>{ mgmtTab=k; render(); };
+
+function viewMgmt(){
+  const tabs=[['cms','Site Content'],['apps','Applications & Jobs'],['users','Users & Certification'],['roles','Roles'],['flights','Flights & Rostering'],['disc','Disciplinary'],['notices','Notices']];
+  return `
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <span class="badge bad">Restricted</span>
+          <h1 style="margin-top:12px;font-size:32px">Management Panel</h1>
+          <p class="muted small" style="margin:0">Full control over website content, staff, and operations.</p>
+        </div>
+        <a class="btn ghost sm" href="#/home">View site</a>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="tabs">${tabs.map(([k,l])=>`<button data-mt="${k}" class="${mgmtTab===k?'active':''}" onclick="setMgmtTab('${k}')">${l}</button>`).join('')}</div>
+    <div id="mgmtBody">${mgmtBody()}</div>`;
+}
+
+function mgmtBody(){
+  switch(mgmtTab){
+    case 'cms': return mgmtCms();
+    case 'apps': return mgmtApps();
+    case 'users': return mgmtUsers();
+    case 'roles': return mgmtRoles();
+    case 'flights': return mgmtFlights();
+    case 'disc': return mgmtDisc();
+    case 'notices': return mgmtNotices();
+    default: return mgmtCms();
+  }
+}
+function initMgmt(){} // hook for future
+
+/* ---------- 1. CMS ---------- */
+function mgmtCms(){
+  const c=DB.cms;
+  const slots=(c.images||[]).map((s,i)=>`
+    <div class="card" style="box-shadow:none;background:var(--grey)">
+      <h3>Image slot ${i+1}</h3>
+      <img class="upload-thumb" src="${esc(s.url||'')}" alt="${esc(s.alt||'')}">
+      <div class="spacer"></div>
+      <div class="field"><label class="fl">Image URL</label><input id="cms_img_url_${i}" value="${esc(s.url||'')}"></div>
+      <div class="field"><label class="fl">Upload from device</label><input type="file" accept="image/*" onchange="cmsUploadSlot(${i}, this)"></div>
+      <div class="field"><label class="fl">Alt text</label><input id="cms_img_alt_${i}" value="${esc(s.alt||'')}"></div>
+      <div class="field"><label class="fl">Caption (optional)</label><input id="cms_img_cap_${i}" value="${esc(s.caption||'')}"></div>
+      <button class="btn sm" onclick="cmsSaveSlot(${i})">Save slot ${i+1}</button>
+    </div>`).join('');
+  return `
+    <div class="card">
+      <h2>Homepage text</h2>
+      <div class="field"><label class="fl">Headline</label><input id="cms_headline" value="${esc(c.headline||'')}"></div>
+      <div class="field"><label class="fl">Subheadline</label><textarea id="cms_sub" style="min-height:70px">${esc(c.subheadline||'')}</textarea></div>
+      <div class="field"><label class="fl">About / welcome text</label><textarea id="cms_about">${esc(c.about||'')}</textarea></div>
+      <button class="btn" onclick="cmsSaveText()">Save homepage text</button>
+    </div>
+
+    <div class="card">
+      <h2>Airline logo</h2>
+      <div class="row" style="align-items:flex-end">
+        <div>
+          <label class="fl">Current logo</label>
+          <img id="cms_logo_preview" class="logo-thumb" src="${esc(c.logo||'')}" alt="logo">
+        </div>
+        <div style="flex:1;min-width:260px">
+          <div class="field"><label class="fl">Logo image URL</label><input id="cms_logo_url" value="${esc(c.logo||'')}"></div>
+          <div class="field"><label class="fl">Upload new logo</label><input type="file" accept="image/*" onchange="cmsUploadLogo(this)"></div>
+        </div>
+      </div>
+      <div class="row"><button class="btn" onclick="cmsSaveLogo()">Save logo</button><button class="btn ghost" onclick="cmsRemoveLogo()">Remove logo</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Featured image slots</h2>
+      <p class="muted small">These three images appear on the Home page.</p>
+      <div class="grid cols3">${slots}</div>
+    </div>`;
+}
+window.cmsSaveText = function(){
+  DB.cms.headline=val('cms_headline'); DB.cms.subheadline=val('cms_sub'); DB.cms.about=val('cms_about');
+  save(); toast('Homepage text saved','ok'); renderNav();
+};
+window.cmsSaveLogo = function(){ DB.cms.logo=val('cms_logo_url'); save(); toast('Logo saved','ok'); renderNav(); render(); };
+window.cmsRemoveLogo = function(){ DB.cms.logo=''; save(); toast('Logo removed'); render(); };
+window.cmsUploadLogo = function(input){
+  const f=input.files[0]; if(!f) return;
+  readImageFile(f, data=>{ DB.cms.logo=data; save(); toast('Logo uploaded','ok'); render(); }, 512);
+};
+window.cmsSaveSlot = function(i){
+  DB.cms.images[i].url=val('cms_img_url_'+i);
+  DB.cms.images[i].alt=val('cms_img_alt_'+i);
+  DB.cms.images[i].caption=val('cms_img_cap_'+i);
+  save(); toast('Image slot '+(i+1)+' saved','ok'); render();
+};
+window.cmsUploadSlot = function(i, input){
+  const f=input.files[0]; if(!f) return;
+  readImageFile(f, data=>{ DB.cms.images[i].url=data; save(); toast('Image uploaded to slot '+(i+1),'ok'); render(); });
+};
+
+/* ---------- 2. Applications & Jobs ---------- */
+function mgmtApps(){
+  const jobList = DB.jobs.map(j=>`
+    <tr>
+      <td><b>${esc(j.title)}</b><div class="small muted">${esc(j.dept||'')} • ${esc(j.type||'')}</div></td>
+      <td>${j.openings||0}</td>
+      <td>${j.active!==false?'<span class="badge ok">Open</span>':'<span class="badge">Closed</span>'}</td>
+      <td><div class="tbl-actions">
+        <button class="btn sm ghost" onclick="openJobForm('${j.id}')">Edit</button>
+        <button class="btn sm ${j.active!==false?'warn':'ok'}" onclick="toggleJob('${j.id}')">${j.active!==false?'Close':'Reopen'}</button>
+        <button class="btn sm danger" onclick="deleteJob('${j.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  const apps = DB.applications.slice().sort((a,b)=>new Date(b.created)-new Date(a.created));
+  const appRows = apps.map(a=>`
+    <tr>
+      <td><b>${esc(a.name)}</b><div class="small muted">${esc(a.email)}</div></td>
+      <td>${esc(a.jobTitle)}<div class="small muted">${fmtDate(a.created)}</div></td>
+      <td>${statusBadgeApp(a.status)}</td>
+      <td>${'★'.repeat(a.rating||0)}<span class="muted">${'☆'.repeat(5-(a.rating||0))}</span></td>
+      <td>${a.score||0}</td>
+      <td><button class="btn sm" onclick="openApp('${a.id}')">Review</button></td>
+    </tr>`).join('');
+  return `
+    <div class="card">
+      <div class="section-head"><h2>Job openings</h2><button class="btn sky sm" onclick="openJobForm()">+ New job</button></div>
+      ${DB.jobs.length? `<table><thead><tr><th>Role</th><th>Openings</th><th>Status</th><th></th></tr></thead><tbody>${jobList}</tbody></table>` : '<div class="empty">No jobs yet.</div>'}
+    </div>
+    <div class="card">
+      <div class="section-head"><h2>Submitted applications</h2><span class="badge">${apps.length} total</span></div>
+      ${apps.length? `<table><thead><tr><th>Applicant</th><th>Role</th><th>Status</th><th>Rating</th><th>Score</th><th></th></tr></thead><tbody>${appRows}</tbody></table>` : '<div class="empty">No applications yet.</div>'}
+    </div>`;
+}
+window.openJobForm = function(id){
+  const j = id? DB.jobs.find(x=>x.id===id) : {title:'',dept:'',type:'Full-time',location:'Roblox — Global',salary:'',desc:'',reqs:'',openings:1,active:true};
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2>${id?'Edit':'New'} job opening</h2>
+    <div class="fields2">
+      <div class="field"><label class="fl">Title</label><input id="jf_title" value="${esc(j.title)}"></div>
+      <div class="field"><label class="fl">Department</label><input id="jf_dept" value="${esc(j.dept||'')}"></div>
+      <div class="field"><label class="fl">Type</label><input id="jf_type" value="${esc(j.type||'')}"></div>
+      <div class="field"><label class="fl">Location</label><input id="jf_loc" value="${esc(j.location||'')}"></div>
+      <div class="field"><label class="fl">Compensation</label><input id="jf_sal" value="${esc(j.salary||'')}"></div>
+      <div class="field"><label class="fl">Openings</label><input id="jf_open" type="number" min="0" value="${j.openings||1}"></div>
+    </div>
+    <div class="field"><label class="fl">Description</label><textarea id="jf_desc">${esc(j.desc||'')}</textarea></div>
+    <div class="field"><label class="fl">Requirements (one per line)</label><textarea id="jf_req">${esc(j.reqs||'')}</textarea></div>
+    <div class="field"><label class="fl">Status</label><select id="jf_active"><option value="true" ${j.active!==false?'selected':''}>Open</option><option value="false" ${j.active===false?'selected':''}>Closed</option></select></div>
+    <div class="row"><button class="btn" onclick="saveJob('${id||''}')">Save</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+  `, true);
+};
+window.saveJob = function(id){
+  const data={ title:val('jf_title'), dept:val('jf_dept'), type:val('jf_type'), location:val('jf_loc'), salary:val('jf_sal'),
+    openings:parseInt(val('jf_open'))||0, desc:val('jf_desc'), reqs:val('jf_req'), active:val('jf_active')==='true' };
+  if(!data.title){ toast('Title is required','bad'); return; }
+  if(id){ Object.assign(DB.jobs.find(x=>x.id===id), data); }
+  else { DB.jobs.push(Object.assign({id:uid('job'), created:now()}, data)); }
+  save(); closeModal(); toast('Job saved','ok'); render();
+};
+window.toggleJob = function(id){ const j=DB.jobs.find(x=>x.id===id); j.active = j.active===false; save(); render(); };
+window.deleteJob = function(id){ if(!confirm('Delete this job opening?')) return; DB.jobs=DB.jobs.filter(x=>x.id!==id); save(); render(); };
+
+window.openApp = function(id){
+  const a=DB.applications.find(x=>x.id===id); if(!a) return;
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="pill-line">${statusBadgeApp(a.status)}<span class="badge">${esc(a.jobTitle)}</span><span class="badge">${fmtDate(a.created)}</span></div>
+    <h2 style="margin-top:12px">${esc(a.name)}</h2>
+    <p class="muted small">${esc(a.email)} • Roblox: ${esc(a.roblox||'—')} • Discord: ${esc(a.discord||'—')}</p>
+    <div class="divider"></div>
+    <h3>Experience</h3><p style="white-space:pre-wrap">${esc(a.experience||'—')}</p>
+    <h3>Why airAtlantic?</h3><p style="white-space:pre-wrap">${esc(a.message||'—')}</p>
+    <div class="divider"></div>
+    <div class="fields2">
+      <div class="field"><label class="fl">Rating (0–5 stars)</label>
+        <select id="ap_rating">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${a.rating==n?'selected':''}>${'★'.repeat(n)||'No rating'}</option>`).join('')}</select></div>
+      <div class="field"><label class="fl">Score (0–100)</label><input id="ap_score" type="number" min="0" max="100" value="${a.score||0}"></div>
+    </div>
+    <div class="field"><label class="fl">Status</label>
+      <select id="ap_status">${['New','Shortlisted','Interview','Accepted','Rejected'].map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="row"><button class="btn" onclick="saveApp('${a.id}')">Save review</button><button class="btn danger" onclick="deleteApp('${a.id}')">Delete</button><button class="btn ghost" onclick="closeModal()">Close</button></div>
+  `, true);
+};
+window.saveApp = function(id){
+  const a=DB.applications.find(x=>x.id===id);
+  a.rating=parseInt(val('ap_rating'))||0; a.score=parseInt(val('ap_score'))||0; a.status=val('ap_status');
+  save(); closeModal(); toast('Application updated','ok'); render();
+};
+window.deleteApp = function(id){ if(!confirm('Delete this application?')) return; DB.applications=DB.applications.filter(x=>x.id!==id); save(); closeModal(); render(); };
+
+/* ---------- 3. Users & certification ---------- */
+function mgmtUsers(){
+  const users=DB.users.slice().sort((a,b)=> (a.certified===b.certified?0:a.certified?1:-1));
+  const rows=users.map(u=>`
+    <tr>
+      <td><b>${esc(u.name||'—')}</b><div class="small muted">${esc(u.email)}</div></td>
+      <td>${u.certified?'<span class="badge ok">Certified</span>':'<span class="badge warn">Pending</span>'}</td>
+      <td>${u.isManagement?'<span class="badge navy">Management</span>':'<span class="badge">'+esc(u.role||'Unassigned')+'</span>'}</td>
+      <td>${u.weeklyFlights||0} / ${u.totalFlights||0}</td>
+      <td><div class="tbl-actions">
+        <button class="btn sm ${u.certified?'ghost':'ok'}" onclick="toggleCert('${u.id}')">${u.certified?'Revoke':'Certify'}</button>
+        <button class="btn sm ghost" onclick="openUserEdit('${u.id}')">Edit</button>
+        <button class="btn sm danger" onclick="deleteUser('${u.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  return `<div class="card">
+    <div class="section-head">
+      <h2>Users &amp; email certification</h2>
+      <div class="pill-line"><span class="badge">${users.length} accounts</span><span class="badge warn">${users.filter(u=>!u.certified).length} pending</span></div>
+    </div>
+    <p class="muted small">Only certified emails can sign in to the Staff Portal. Management accounts always have access.</p>
+    <div class="divider"></div>
+    <table><thead><tr><th>User</th><th>Certification</th><th>Role</th><th>Flights (wk/total)</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>`;
+}
+window.toggleCert = function(id){ const u=DB.users.find(x=>x.id===id); u.certified=!u.certified; save(); toast(u.certified?'Certified '+u.email:'Revoked access', 'ok'); render(); };
+window.deleteUser = function(id){
+  const u=DB.users.find(x=>x.id===id); if(!u) return;
+  if(u.isManagement && DB.users.filter(x=>x.isManagement).length<=1){ toast('Cannot delete the last Management account','bad'); return; }
+  if(!confirm('Delete '+u.email+'?')) return;
+  DB.users=DB.users.filter(x=>x.id!==id); save(); render();
+};
+window.openUserEdit = function(id){
+  const u=DB.users.find(x=>x.id===id);
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2>Edit user</h2>
+    <div class="field"><label class="fl">Full name</label><input id="ue_name" value="${esc(u.name||'')}"></div>
+    <div class="field"><label class="fl">Email</label><input id="ue_email" value="${esc(u.email)}"></div>
+    <div class="field"><label class="fl">Role</label><select id="ue_role">${['Unassigned',...DB.roles].map(r=>`<option ${u.role===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
+    <div class="field"><label class="fl">Weekly flights total (manual adjust)</label><input id="ue_week" type="number" min="0" value="${u.weeklyFlights||0}"></div>
+    <div class="field"><label class="fl">Reset password (leave blank to keep)</label><input id="ue_pass" type="text" placeholder="new password"></div>
+    <div class="field"><label class="fl">Permissions</label>
+      <select id="ue_mgmt"><option value="false" ${!u.isManagement?'selected':''}>Staff member</option><option value="true" ${u.isManagement?'selected':''}>Management (full admin)</option></select></div>
+    <div class="field"><label class="fl">Certification</label>
+      <select id="ue_cert"><option value="true" ${u.certified?'selected':''}>Certified</option><option value="false" ${!u.certified?'selected':''}>Pending</option></select></div>
+    <div class="row"><button class="btn" onclick="saveUser('${u.id}')">Save</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+  `);
+};
+window.saveUser = function(id){
+  const u=DB.users.find(x=>x.id===id);
+  u.name=val('ue_name'); u.email=val('ue_email'); u.role=val('ue_role');
+  u.weeklyFlights=parseInt(val('ue_week'))||0;
+  const p=val('ue_pass'); if(p) u.password=p;
+  u.isManagement = val('ue_mgmt')==='true';
+  u.certified = val('ue_cert')==='true';
+  save(); closeModal(); toast('User saved','ok'); render();
+};
+
+/* ---------- 4. Roles ---------- */
+function mgmtRoles(){
+  const rows=DB.roles.map(r=>{
+    const held=DB.users.filter(u=>u.role===r).length;
+    return `<tr><td><b>${esc(r)}</b></td><td>${held} staff</td>
+      <td><button class="btn sm danger" onclick="deleteRole('${esc(r)}')">Remove</button></td></tr>`;
+  }).join('');
+  return `<div class="card">
+    <h2>Role management</h2>
+    <p class="muted small">Roles are used for staff assignment and flight rostering.</p>
+    <div class="row"><input id="new_role" placeholder="New role name" style="max-width:320px"><button class="btn" onclick="addRole()">+ Add role</button></div>
+    <div class="divider"></div>
+    <table><thead><tr><th>Role</th><th>Assigned</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+  </div>`;
+}
+window.addRole = function(){
+  const name=val('new_role'); if(!name){ toast('Enter a role name','bad'); return; }
+  if(DB.roles.some(r=>r.toLowerCase()===name.toLowerCase())){ toast('Role already exists','bad'); return; }
+  DB.roles.push(name); save(); toast('Role added','ok'); render();
+};
+window.deleteRole = function(name){
+  if(!confirm('Remove role "'+name+'"?')) return;
+  DB.roles=DB.roles.filter(r=>r!==name); save(); render();
+};
+
+/* ---------- 5. Flights & Rostering ---------- */
+function mgmtFlights(){
+  const list=DB.flights.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const rows=list.map(f=>`
+    <tr>
+      <td><b>${esc(f.number)}</b><div class="small muted">${esc(f.origin)} → ${esc(f.dest)}</div></td>
+      <td>${fmtDate(f.date)}<div class="small muted">${esc(f.time||'')}</div></td>
+      <td>${(f.roles||[]).length} roles</td>
+      <td>${(f.signups||[]).length} sign-ups</td>
+      <td>${statusBadge(f.status)}</td>
+      <td><div class="tbl-actions">
+        <button class="btn sm ghost" onclick="openFlightForm('${f.id}')">Edit</button>
+        <button class="btn sm sky" onclick="openRoster('${f.id}')">Roster</button>
+        <button class="btn sm danger" onclick="deleteFlight('${f.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  return `<div class="card">
+    <div class="section-head"><h2>Flights &amp; rostering</h2><button class="btn sky sm" onclick="openFlightForm()">+ New flight</button></div>
+    <p class="muted small">Create flights, pick required roles, manage sign-ups, and log completed flights to update staff weekly totals.</p>
+    <div class="divider"></div>
+    ${list.length? `<table><thead><tr><th>Flight</th><th>Date</th><th>Roles</th><th>Sign-ups</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : '<div class="empty">No flights yet.</div>'}
+  </div>`;
+}
+window.openFlightForm = function(id){
+  const f = id? DB.flights.find(x=>x.id===id) : {number:'AA100',origin:'',dest:'',date:'',time:'',aircraft:'',notes:'',status:'Scheduled',roles:[],signups:[]};
+  const roleChecks = DB.roles.map(r=>{
+    const cur=(f.roles||[]).find(x=>x.name===r);
+    return `<div class="row" style="gap:10px;margin-bottom:8px;align-items:center;background:var(--grey);border-radius:16px;padding:8px 14px">
+      <label style="flex:1"><input type="checkbox" data-role="${esc(r)}" ${cur?'checked':''} style="width:auto;margin-right:8px"> ${esc(r)}</label>
+      <input type="number" min="1" data-slots="${esc(r)}" value="${cur?cur.slots:1}" style="width:90px" placeholder="slots">
+    </div>`;
+  }).join('');
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2>${id?'Edit':'New'} flight</h2>
+    <div class="fields2">
+      <div class="field"><label class="fl">Flight number</label><input id="ff_num" value="${esc(f.number||'')}"></div>
+      <div class="field"><label class="fl">Aircraft</label><input id="ff_ac" value="${esc(f.aircraft||'')}"></div>
+      <div class="field"><label class="fl">Origin</label><input id="ff_org" value="${esc(f.origin||'')}"></div>
+      <div class="field"><label class="fl">Destination</label><input id="ff_dst" value="${esc(f.dest||'')}"></div>
+      <div class="field"><label class="fl">Date</label><input id="ff_date" type="date" value="${esc((f.date||'').slice(0,10))}"></div>
+      <div class="field"><label class="fl">Time (UTC)</label><input id="ff_time" value="${esc(f.time||'')}" placeholder="e.g. 18:30"></div>
+    </div>
+    <div class="field"><label class="fl">Notes</label><textarea id="ff_notes" style="min-height:64px">${esc(f.notes||'')}</textarea></div>
+    <h3 style="margin-top:12px">Required roles</h3>
+    <div style="max-height:280px;overflow:auto">${roleChecks || '<div class="empty">No roles defined. Add roles in the Roles tab.</div>'}</div>
+    <div class="spacer"></div>
+    <div class="row"><button class="btn" onclick="saveFlight('${id||''}')">Save flight</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+  `, true);
+};
+window.saveFlight = function(id){
+  const roles=[];
+  document.querySelectorAll('[data-role]').forEach(cb=>{
+    if(cb.checked){
+      const name=cb.getAttribute('data-role');
+      const slotsEl=document.querySelector('[data-slots="'+name+'"]');
+      roles.push({ name, slots: Math.max(1, parseInt(slotsEl?slotsEl.value:1)||1) });
+    }
+  });
+  const data={ number:val('ff_num'), aircraft:val('ff_ac'), origin:val('ff_org'), dest:val('ff_dst'), date:val('ff_date'), time:val('ff_time'), notes:val('ff_notes'), roles };
+  if(!data.number||!data.origin||!data.dest){ toast('Flight number, origin and destination are required','bad'); return; }
+  if(id){ const f=DB.flights.find(x=>x.id===id);
+    Object.assign(f,data);
+    // drop signups for removed roles
+    f.signups=(f.signups||[]).filter(s=>roles.some(r=>r.name===s.role));
+  } else {
+    DB.flights.push(Object.assign({ id:uid('fl'), status:'Scheduled', signups:[], created:now() }, data));
+  }
+  save(); closeModal(); toast('Flight saved','ok'); render();
+};
+window.deleteFlight = function(id){ if(!confirm('Delete this flight?')) return; DB.flights=DB.flights.filter(x=>x.id!==id); save(); render(); };
+
+window.openRoster = function(id){
+  const f=DB.flights.find(x=>x.id===id); if(!f) return;
+  const crew=(f.signups||[]).map(s=>`
+    <tr>
+      <td><b>${esc(s.name)}</b><div class="small muted">${esc(s.role)}</div></td>
+      <td>
+        <select onchange="assignCrew('${f.id}','${s.id}',this.value)">
+          ${['','Onboard','Standby','Terminal / Customer Service'].map(a=>`<option value="${esc(a)}" ${s.assigned===a?'selected':''}>${a||'— Unassigned —'}</option>`).join('')}
+        </select>
+      </td>
+      <td><button class="btn sm danger" onclick="removeCrew('${f.id}','${s.id}')">Remove</button></td>
+    </tr>`).join('');
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="pill-line">${statusBadge(f.status)}<span class="badge">${esc(f.number)}</span><span class="badge">${fmtDate(f.date)}</span></div>
+    <h2 style="margin-top:12px">Flight operations</h2>
+    <div class="pillbar">
+      <button class="btn sm ok" onclick="setFlightStatus('${f.id}','In Progress')">Start flight</button>
+      <button class="btn sm warn" onclick="setFlightStatus('${f.id}','Cancelled')">Cancel flight</button>
+      <button class="btn sm" onclick="completeFlight('${f.id}')">Complete &amp; log flight</button>
+    </div>
+    <div class="divider"></div>
+    <h3>Signed-up crew (${(f.signups||[]).length})</h3>
+    ${crew? `<table><thead><tr><th>Crew member</th><th>Assignment</th><th></th></tr></thead><tbody>${crew}</tbody></table>` : '<div class="empty">No sign-ups yet.</div>'}
+    <div class="divider"></div>
+    <p class="small muted">Assigning a crew member as <b>Onboard</b> marks them as attending this flight. Completing &amp; logging the flight adds +1 to the weekly total of every <b>Onboard</b> crew member.</p>
+  `, true);
+};
+window.assignCrew = function(fid, sid, val){
+  const f=DB.flights.find(x=>x.id===fid); const s=f.signups.find(x=>x.id===sid); s.assigned=val||null; save(); toast('Assignment updated');
+};
+window.removeCrew = function(fid, sid){
+  const f=DB.flights.find(x=>x.id===fid); f.signups=f.signups.filter(x=>x.id!==sid); save(); openRoster(fid); renderNav();
+};
+window.setFlightStatus = function(id, status){
+  const f=DB.flights.find(x=>x.id===id); f.status=status; save(); toast('Flight marked '+status); openRoster(id); renderNav();
+};
+window.completeFlight = function(id){
+  const f=DB.flights.find(x=>x.id===id);
+  if(f.status==='Completed'){ toast('This flight is already logged','bad'); return; }
+  let count=0;
+  (f.signups||[]).forEach(s=>{
+    if(s.assigned==='Onboard'){
+      const u=DB.users.find(x=>x.id===s.userId);
+      if(u){ u.weeklyFlights=(u.weeklyFlights||0)+1; u.totalFlights=(u.totalFlights||0)+1; count++; }
+    }
+  });
+  f.status='Completed'; f.completedAt=now(); f.logged=true;
+  save(); toast('Flight logged — '+count+' crew credited','ok'); openRoster(id); renderNav();
+};
+
+/* ---------- 6. Disciplinaries ---------- */
+function mgmtDisc(){
+  const staff=DB.users.filter(u=>!u.isManagement);
+  const opts=staff.map(u=>`<option value="${u.id}">${esc(u.name||u.email)} — ${esc(u.email)}</option>`).join('');
+  const list=DB.disciplinaries.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const rows=list.map(d=>{
+    const u=DB.users.find(x=>x.id===d.userId);
+    return `<tr>
+      <td><b>${esc(u?(u.name||u.email):'Deleted user')}</b></td>
+      <td>${esc(d.reason)}</td>
+      <td>${fmtDate(d.date)}</td>
+      <td>${esc(d.issuedBy||'Management')}</td>
+      <td><div class="tbl-actions">
+        <button class="btn sm ghost" onclick="openDiscView('${d.id}')">View</button>
+        <button class="btn sm danger" onclick="deleteDisc('${d.id}')">Delete</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  return `<div class="card">
+    <h2>Issue a disciplinary write-up</h2>
+    <p class="muted small">The write-up appears immediately in the staff member's portal.</p>
+    <div class="grid cols2">
+      <div class="field"><label class="fl">Staff member</label><select id="dc_user">${opts||'<option value="">No staff accounts</option>'}</select></div>
+      <div class="field"><label class="fl">Reason</label><input id="dc_reason" placeholder="e.g. Missed rostered flight"></div>
+    </div>
+    <div class="field"><label class="fl">Notes</label><textarea id="dc_notes" placeholder="Details for the record..."></textarea></div>
+    <button class="btn danger" onclick="issueDisc()">Issue write-up</button>
+  </div>
+  <div class="card">
+    <h2>Disciplinary log</h2>
+    <div class="divider"></div>
+    ${list.length? `<table><thead><tr><th>Staff</th><th>Reason</th><th>Date</th><th>Issued by</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : '<div class="empty">No disciplinaries on record.</div>'}
+  </div>`;
+}
+window.issueDisc = function(){
+  const userId=val('dc_user'), reason=val('dc_reason'), notes=val('dc_notes');
+  if(!userId){ toast('Select a staff member','bad'); return; }
+  if(!reason){ toast('A reason is required','bad'); return; }
+  const me=currentUser();
+  DB.disciplinaries.unshift({ id:uid('dc'), userId, reason, notes, issuedBy:me?(me.name||me.email):'Management', date:now() });
+  save(); toast('Write-up issued','ok'); render();
+};
+window.deleteDisc = function(id){ if(!confirm('Delete this record?')) return; DB.disciplinaries=DB.disciplinaries.filter(x=>x.id!==id); save(); render(); };
+window.openDiscView = function(id){
+  const d=DB.disciplinaries.find(x=>x.id===id); const u=DB.users.find(x=>x.id===d.userId);
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <span class="badge bad">Disciplinary</span>
+    <h2 style="margin-top:12px">${esc(d.reason)}</h2>
+    <p class="muted small">Staff: ${esc(u?(u.name||u.email):'Deleted')} • ${fmtDT(d.date)} • Issued by ${esc(d.issuedBy)}</p>
+    <div class="divider"></div>
+    <p style="white-space:pre-wrap">${esc(d.notes||'No additional notes.')}</p>
+    <div class="row"><button class="btn danger" onclick="deleteDisc('${d.id}');closeModal()">Delete</button><button class="btn ghost" onclick="closeModal()">Close</button></div>
+  `);
+};
+
+/* ---------- 7. Notices ---------- */
+function mgmtNotices(){
+  const list=DB.notices.slice().sort((a,b)=>new Date(b.created)-new Date(a.created));
+  const rows=list.map(n=>`
+    <tr>
+      <td><b>${esc(n.title)}</b><div class="small muted">${esc((n.body||'').slice(0,90))}${(n.body||'').length>90?'…':''}</div></td>
+      <td>${fmtDT(n.created)}</td>
+      <td><div class="tbl-actions">
+        <button class="btn sm ghost" onclick="openNoticeForm('${n.id}')">Edit</button>
+        <button class="btn sm danger" onclick="deleteNotice('${n.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  return `<div class="card">
+    <div class="section-head"><h2>Staff notices</h2><button class="btn sky sm" onclick="openNoticeForm()">+ New notice</button></div>
+    <div class="divider"></div>
+    ${list.length? `<table><thead><tr><th>Notice</th><th>Posted</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : '<div class="empty">No notices yet.</div>'}
+  </div>`;
+}
+window.openNoticeForm = function(id){
+  const n = id? DB.notices.find(x=>x.id===id) : {title:'',body:''};
+  openModal(`
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2>${id?'Edit':'New'} notice</h2>
+    <div class="field"><label class="fl">Title</label><input id="nt_title" value="${esc(n.title||'')}"></div>
+    <div class="field"><label class="fl">Message</label><textarea id="nt_body" style="min-height:140px">${esc(n.body||'')}</textarea></div>
+    <div class="row"><button class="btn" onclick="saveNotice('${id||''}')">Publish</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+  `);
+};
+window.saveNotice = function(id){
+  const title=val('nt_title'), body=val('nt_body');
+  if(!title){ toast('A title is required','bad'); return; }
+  const me=currentUser();
+  if(id){ const n=DB.notices.find(x=>x.id===id); n.title=title; n.body=body; n.updated=now(); }
+  else { DB.notices.unshift({ id:uid('n'), title, body, author:me?(me.name||me.email):'Management', created:now(), updated:now() }); }
+  save(); closeModal(); toast('Notice published','ok'); render();
+};
+window.deleteNotice = function(id){ if(!confirm('Delete this notice?')) return; DB.notices=DB.notices.filter(x=>x.id!==id); save(); render(); };
+
+/* =========================================================================
+   SHARED BADGES + UTIL
+   ========================================================================= */
+function statusBadge(s){
+  const map={'Scheduled':'sky','In Progress':'warn','Completed':'ok','Cancelled':'bad'};
+  return `<span class="badge ${map[s]||''}">${esc(s||'Scheduled')}</span>`;
+}
+function assignBadge(a){
+  if(!a) return '<span class="badge">Unassigned</span>';
+  const map={'Onboard':'ok','Standby':'warn','Terminal / Customer Service':'sky'};
+  return `<span class="badge ${map[a]||''}">${esc(a)}</span>`;
+}
+function statusBadgeApp(s){
+  const map={'New':'sky','Shortlisted':'warn','Interview':'navy','Accepted':'ok','Rejected':'bad'};
+  return `<span class="badge ${map[s]||''}">${esc(s||'New')}</span>`;
+}
+function denied(what){
+  return `<div class="card auth-card" style="text-align:center">
+    <span class="badge bad">Restricted</span>
+    <h2 style="margin-top:12px">${what} access required</h2>
+    <p class="muted">You need to be signed in with a Management account to view this area.</p>
+    <a class="btn" href="#/staff">Go to sign in</a>
+  </div>`;
+}
+
+/* =========================================================================
+   BOOT
+   ========================================================================= */
+load();
+if(!location.hash) location.hash='#/home';
+render();
+</script>
+
+
+</body></html>
